@@ -1,0 +1,46 @@
+class Solution {
+    static int dp[][]=new int[100][10000];
+    static boolean solve(String s,String t , int i,int j){
+        if(i>=s.length() ){
+            return true;
+        }
+        if(j>=t.length())return false;
+     
+     if(dp[i][j]!=-1){
+        return dp[i][j]==0;
+     }
+
+       if(s.charAt(i)==t.charAt(j)){
+        boolean result=solve(s,t,i+1,j+1);
+        dp[i][j]=result ? 0 : 1;
+        return result;
+       }else{
+        boolean result=solve(s,t,i,j+1);
+        dp[i][j]=result ? 0 : 1;
+        return result;
+       }
+
+    }
+
+    static boolean BU(String s, String t){
+int i=0;
+int j=0;
+while(j<t.length() && i<s.length()){
+    if(s.charAt(i)==t.charAt(j)){
+        i++;
+        j++;
+    }else{
+        j++;
+    }
+}
+return i>=s.length();
+    }
+    public boolean isSubsequence(String s, String t) {
+        // for(int i=0;i<dp.length;i++){
+        //     Arrays.fill(dp[i],-1);
+        // }
+        // return solve(s,t,0,0);
+        return BU(s,t);
+        
+    }
+}
